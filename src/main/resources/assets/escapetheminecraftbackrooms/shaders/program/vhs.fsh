@@ -13,19 +13,19 @@ void main() {
 
     // Slight horizontal tape wobble, varying in broad horizontal bands.
     float band = floor(uv.y * 180.0);
-    float wobble = (hash(vec2(band, 19.0)) - 0.5) * 0.0022;
+    float wobble = (hash(vec2(band, 19.0)) - 0.5) * 0.004;
     uv.x = clamp(uv.x + wobble, 0.001, 0.999);
 
     // Mild RGB misregistration and soft scanlines, kept subtle for readability.
     vec3 color;
-    color.r = texture(DiffuseSampler, clamp(uv + vec2(0.0011, 0.0), 0.001, 0.999)).r;
+    color.r = texture(DiffuseSampler, clamp(uv + vec2(0.002, 0.0), 0.001, 0.999)).r;
     color.g = texture(DiffuseSampler, uv).g;
-    color.b = texture(DiffuseSampler, clamp(uv - vec2(0.0011, 0.0), 0.001, 0.999)).b;
+    color.b = texture(DiffuseSampler, clamp(uv - vec2(0.002, 0.0), 0.001, 0.999)).b;
 
-    float scanline = 0.965 + 0.035 * sin(uv.y * 1500.0);
-    float grain = (hash(floor(uv * vec2(1280.0, 720.0))) - 0.5) * 0.025;
+    float scanline = 0.88 + 0.12 * sin(uv.y * 1100.0);
+    float grain = (hash(floor(uv * vec2(1280.0, 720.0))) - 0.5) * 0.045;
     float luma = dot(color, vec3(0.299, 0.587, 0.114));
-    color = mix(vec3(luma), color, 0.88);
+    color = mix(vec3(luma), color, 0.78);
     color = color * scanline + grain;
 
     // A restrained warm cast and soft edge falloff sell the analog tape look.
