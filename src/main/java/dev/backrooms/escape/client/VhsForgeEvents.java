@@ -2,6 +2,7 @@ package dev.backrooms.escape.client;
 
 import dev.backrooms.escape.EscapeTheMinecraftBackrooms;
 import net.minecraft.client.Minecraft;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderGuiEvent;
 import net.minecraftforge.event.TickEvent;
@@ -10,6 +11,9 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = EscapeTheMinecraftBackrooms.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class VhsForgeEvents {
+    private static final ResourceLocation VHS_OVERLAY = new ResourceLocation(
+            EscapeTheMinecraftBackrooms.MOD_ID, "textures/misc/vhs_overlay.png");
+
     private VhsForgeEvents() {
     }
 
@@ -31,18 +35,12 @@ public final class VhsForgeEvents {
         int height = minecraft.getWindow().getGuiScaledHeight();
         var graphics = event.getGuiGraphics();
 
-        // A single-pixel dark line every four GUI pixels gives an unmistakable
-        // analog scanline texture without allocating or uploading a noise texture.
-        for (int y = 0; y < height; y += 4) {
-            graphics.fill(0, y, width, y + 1, 0x26050A10);
-        }
+        // One small static texture replaces hundreds of per-frame fill calls.
+        // Its scanlines and vignette are stretched to the GUI in a single draw.
+        graphics.blit(VHS_OVERLAY, 0, 0, 0.0F, 0.0F, width, height, 256, 256);
 
-        // A faint moving tracking band makes the effect read as VHS rather than
-        // a static CRT filter. It only adds two simple GUI quads per frame.
-        int bandY = (int) ((VhsClient.ticks * 3L) % Math.max(1, height - 4));
+        // Keep the moving tape-tracking cue to one additional lightweight quad.
+        int bandY = (int) ((VhsClient.ticks * 2L) % Math.max(1, height - 3));
         graphics.fill(0, bandY, width, bandY + 2, 0x24DCE8F2);
-        if (VhsClient.ticks % 97L < 2L) {
-            graphics.fill(0, Math.max(0, bandY - 3), width, Math.max(1, bandY - 1), 0x300A1018);
-        }
     }
 }

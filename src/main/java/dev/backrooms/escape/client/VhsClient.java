@@ -4,8 +4,6 @@ import com.mojang.blaze3d.platform.InputConstants;
 import dev.backrooms.escape.EscapeTheMinecraftBackrooms;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.settings.KeyConflictContext;
@@ -16,8 +14,6 @@ import org.lwjgl.glfw.GLFW;
 
 @Mod.EventBusSubscriber(modid = EscapeTheMinecraftBackrooms.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class VhsClient {
-    static final ResourceLocation VHS_EFFECT = new ResourceLocation(
-            EscapeTheMinecraftBackrooms.MOD_ID, "shaders/post/vhs.json");
     private static KeyMapping toggleKey;
     static boolean enabled;
     static boolean wasInWorld;
@@ -60,12 +56,8 @@ public final class VhsClient {
             return;
         }
 
-        GameRenderer renderer = minecraft.gameRenderer;
-        if (shouldEnable) {
-            renderer.loadEffect(VHS_EFFECT);
-        } else {
-            renderer.shutdownEffect();
-        }
+        // The effect is drawn as a single lightweight GUI texture. Avoiding a
+        // full-screen post-processing shader keeps it cheap on mobile GPUs.
         enabled = shouldEnable;
     }
 }
