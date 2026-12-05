@@ -1,6 +1,6 @@
 # Escape the Minecraft Backrooms
 
-Minecraft 1.20.1 / Minecraft Forge 47 向けのModです。ワールドに入るとVHS風の画面効果（横方向の揺れ、色ずれ、走査線、粒状感）が有効になり、`V` キーで切り替えられます。現時点ではBackroomsの生成機能はまだありません。
+Minecraft 1.20.1 / Minecraft Forge 47 向けのModです。ワールドに入るとVHS風の画面効果（横方向の揺れ、色ずれ、走査線、粒状感、画面を流れるトラッキング帯）が有効になり、`V` キーで切り替えられます。現時点ではBackroomsの生成機能はまだありません。
 
 ## GitHub Actions で JAR を作る
 
